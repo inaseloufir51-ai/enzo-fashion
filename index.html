@@ -1,122 +1,146 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ENZO FASHION</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 15px;
-            background-color: #f8f9fa;
-            color: #333;
-            text-align: center;
-        }
-        header {
-            background-color: #111;
-            color: #fff;
-            padding: 25px 10px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-        }
-        h1 { margin: 0; font-size: 26px; }
-        p { margin: 5px 0; font-size: 14px; }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+        body { background-color: #f9f9f9; color: #111; padding-bottom: 70px; } /* padding-bottom to avoid nav overlap */
         
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-        .product-card {
-            background: #fff;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            padding-bottom: 15px;
-        }
-        .product-card img {
-            width: 100%;
-            height: 320px;
-            object-fit: cover;
-        }
-        .product-title {
-            font-size: 18px;
-            margin: 10px 0 5px;
-            font-weight: bold;
-        }
-        .product-price {
-            color: #e63946;
-            font-size: 16px;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-        .btn-buy {
-            display: inline-block;
-            background-color: #25D366;
-            color: white;
-            padding: 10px 20px;
-            text-decoration: none;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 14px;
-        }
-        footer {
-            margin-top: 30px;
-            padding: 15px;
-            font-size: 13px;
-            color: #666;
-        }
+        /* Header */
+        header { display: flex; justify-content: center; align-items: center; padding: 15px 20px; background: #fff; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 24px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; }
+        .logo span { background: #111; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 16px; margin-left: 2px;}
+
+        /* Banner Hero */
+        .hero { position: relative; width: 100%; height: 60vh; background: url('jean.jpg') center/cover no-repeat; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; }
+        .hero-overlay { position: absolute; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.2); }
+        .hero-content { position: relative; z-index: 1; padding: 20px; }
+        .hero-subtitle { font-size: 14px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; font-weight: bold;}
+        .hero-title { font-size: 36px; font-weight: 800; margin-bottom: 20px; line-height: 1.2; text-transform: uppercase;}
+        .btn-hero { background: #fff; color: #111; padding: 12px 30px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 14px; display: inline-block; text-transform: uppercase;}
+
+        /* Section Products */
+        .container { padding: 25px 15px; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .section-title { font-size: 20px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+        .see-all { color: #888; text-decoration: none; font-size: 13px; font-weight: bold; }
+        
+        .products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .product-card { background: #fff; border-radius: 12px; overflow: hidden; position: relative; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .badge { position: absolute; top: 10px; left: 10px; background: #e63946; color: white; padding: 3px 8px; font-size: 11px; font-weight: bold; border-radius: 3px; z-index: 2; }
+        .product-img { width: 100%; height: 250px; object-fit: cover; }
+        .product-info { padding: 12px; }
+        .product-name { font-size: 13px; font-weight: 700; text-transform: uppercase; margin-bottom: 5px; color: #333;}
+        .product-price { font-size: 14px; font-weight: 800; color: #111; }
+        .old-price { font-size: 12px; color: #aaa; text-decoration: line-through; margin-left: 5px; font-weight: normal; }
+        
+        .color-dots { display: flex; gap: 6px; margin: 10px 0; }
+        .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #ddd; }
+
+        .btn-add { display: block; width: 100%; text-align: center; background: #111; color: white; padding: 10px 0; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: bold; margin-top: 10px; text-transform: uppercase;}
+
+        /* Bottom Nav bar */
+        .bottom-nav { position: fixed; bottom: 0; width: 100%; background: #fff; border-top: 1px solid #eee; display: flex; justify-content: space-around; padding: 12px 0; z-index: 1000; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+        .nav-item { text-align: center; color: #aaa; text-decoration: none; font-size: 10px; font-weight: bold; display: flex; flex-direction: column; align-items: center;}
+        .nav-item.active { color: #111; }
+        .nav-icon { font-size: 20px; display: block; margin-bottom: 4px; }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>ENZO FASHION</h1>
-        <p>ملابس نسائية عصريّة وأنيقة | البيع بالجملة والتقسيط</p>
-        <p>📍 Casablanca - Oulfa, Haj Fath</p>
+        <div class="logo">ENZO <span>FASHION</span></div>
     </header>
 
-    <h2>تشكيلتنا الجديدة</h2>
-
-    <div class="products-grid">
-        <!-- المنتج 1 -->
-        <div class="product-card">
-            <img src="jean.jpg" alt="سروال جينز">
-            <div class="product-title">سروال جينز عصري</div>
-            <div class="product-price">199 درهم</div>
-            <a href="https://wa.me/212614422368?text=السلام%20عليكم،%20أريد%20طلب%20سروال%20الجينز" class="btn-buy" target="_blank">اطلب عبر واتساب 💬</a>
-        </div>
-
-        <!-- المنتج 2 -->
-        <div class="product-card">
-            <img src="IMG-20260830-WA0000.jpg" alt="منتج 2">
-            <div class="product-title">طقم نسائي أنيق</div>
-            <div class="product-price">249 درهم</div>
-            <a href="https://wa.me/212614422368?text=السلام%20عليكم،%20أريد%20طلب%20المنتج%20الثاني" class="btn-buy" target="_blank">اطلب عبر واتساب 💬</a>
-        </div>
-
-        <!-- المنتج 3 -->
-        <div class="product-card">
-            <img src="IMG-20260830-WA0001.jpg" alt="منتج 3">
-            <div class="product-title">فستان نسائي مميز</div>
-            <div class="product-price">299 درهم</div>
-            <a href="https://wa.me/212614422368?text=السلام%20عليكم،%20أريد%20طلب%20المنتج%20الثالث" class="btn-buy" target="_blank">اطلب عبر واتساب 💬</a>
-        </div>
-
-        <!-- المنتج 4 -->
-        <div class="product-card">
-            <img src="IMG-20260830-WA0002.jpg" alt="منتج 4">
-            <div class="product-title">قطعة نسائية راقية</div>
-            <div class="product-price">220 درهم</div>
-            <a href="https://wa.me/212614422368?text=السلام%20عليكم،%20أريد%20طلب%20المنتج%20الرابع" class="btn-buy" target="_blank">اطلب عبر واتساب 💬</a>
+    <!-- Hero Banner -->
+    <div class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-subtitle">Bougez Avec Élégance</p>
+            <h1 class="hero-title">COLLECTION LIBRE</h1>
+            <a href="#boutique" class="btn-hero">ACHETEZ MAINTENANT</a>
         </div>
     </div>
 
-    <footer>
-        <p>تواصل معنا عبر الواتساب: 0614422368</p>
-    </footer>
+    <!-- Products Section -->
+    <div class="container" id="boutique">
+        <div class="section-header">
+            <h2 class="section-title">Nouveautés</h2>
+            <a href="https://wa.me/212614422368" class="see-all">Voir tout</a>
+        </div>
+        
+        <div class="products-grid">
+            
+            <!-- المنتج الأول (الصورة jean.jpg) -->
+            <div class="product-card">
+                <span class="badge">Nouveau</span>
+                <img src="jean.jpg" class="product-img" alt="Pantalons">
+                <div class="product-info">
+                    <div class="product-name">Pantalon Denim</div>
+                    <div class="product-price">199.00 dh</div>
+                    <div class="color-dots">
+                        <span class="dot" style="background: #34568B;"></span> <!-- أزرق جينز -->
+                        <span class="dot" style="background: #000;"></span> <!-- أسود -->
+                    </div>
+                    <a href="https://wa.me/212614422368?text=Bonjour,%20Je%20veux%20commander%20Pantalon%20Denim" class="btn-add">Commander 💬</a>
+                </div>
+            </div>
+
+            <!-- المنتج الثاني (صورة WA0000) -->
+            <div class="product-card">
+                <img src="IMG-20260830-WA0000.jpg" class="product-img" alt="NYC Zip">
+                <div class="product-info">
+                    <div class="product-name">T-shirt Premium</div>
+                    <div class="product-price">149.00 dh</div>
+                    <div class="color-dots">
+                        <span class="dot" style="background: #000;"></span> <!-- أسود -->
+                        <span class="dot" style="background: #fff;"></span> <!-- أبيض -->
+                        <span class="dot" style="background: #aaa;"></span> <!-- رمادي -->
+                    </div>
+                    <a href="https://wa.me/212614422368?text=Bonjour,%20Je%20veux%20commander%20T-shirt%20Premium" class="btn-add">Commander 💬</a>
+                </div>
+            </div>
+            
+            <!-- المنتج الثالث (صورة WA0001) -->
+            <div class="product-card">
+                <img src="IMG-20260830-WA0001.jpg" class="product-img" alt="Hoodie">
+                <div class="product-info">
+                    <div class="product-name">Vest Chic</div>
+                    <div class="product-price">299.00 dh <span class="old-price">350.00 dh</span></div>
+                    <div class="color-dots">
+                        <span class="dot" style="background: #8e1c1c;"></span> <!-- أحمر داكن -->
+                        <span class="dot" style="background: #000;"></span>
+                    </div>
+                    <a href="https://wa.me/212614422368?text=Bonjour,%20Je%20veux%20commander%20Vest%20Chic" class="btn-add">Commander 💬</a>
+                </div>
+            </div>
+            
+            <!-- المنتج الرابع (صورة WA0002) -->
+            <div class="product-card">
+                <span class="badge">-15%</span>
+                <img src="IMG-20260830-WA0002.jpg" class="product-img" alt="Hoddie">
+                <div class="product-info">
+                    <div class="product-name">Ensemble Sport</div>
+                    <div class="product-price">250.00 dh <span class="old-price">299.00 dh</span></div>
+                    <div class="color-dots">
+                        <span class="dot" style="background: #1d2d50;"></span> <!-- أزرق كحلي -->
+                        <span class="dot" style="background: #aaa;"></span>
+                    </div>
+                    <a href="https://wa.me/212614422368?text=Bonjour,%20Je%20veux%20commander%20Ensemble%20Sport" class="btn-add">Commander 💬</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bottom Navigation (أيقونات تقريبية) -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active"><span class="nav-icon">🏠</span>Accueil</a>
+        <a href="#boutique" class="nav-item"><span class="nav-icon">🛍️</span>Boutique</a>
+        <a href="https://wa.me/212614422368" class="nav-item"><span class="nav-icon">💬</span>Contact</a>
+    </nav>
 
 </body>
 </html>
